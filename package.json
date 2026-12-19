@@ -1,0 +1,34 @@
+{
+  "name": "gauntlet",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Srbaqua/gauntlet.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Srbaqua/gauntlet/issues"
+  },
+  "homepage": "https://github.com/Srbaqua/gauntlet#readme",
+  "devDependencies": {
+    "@future-agi/omega-core": "^1.7.0",
+    "@future-agi/omega-memory": "^1.7.0",
+    "@future-agi/omega-sdk": "^1.7.0",
+    "@types/node": "^26.6.12",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
