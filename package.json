@@ -7,7 +7,9 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run --coverage",
+    "spike:crash": "npx tsx spikes/crash-safe-workflow.ts --crash",
+    "spike:resume": "npx tsx spikes/crash-safe-workflow.ts --resume"
   },
   "repository": {
     "type": "git",
@@ -26,7 +28,7 @@
     "@future-agi/omega-memory": "^1.7.0",
     "@future-agi/omega-sdk": "^1.7.0",
     "@types/node": "^26.6.12",
-    "ts-node": "^10.9.2",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
