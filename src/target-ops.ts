@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   CommandSubagentRunner,
@@ -48,18 +48,19 @@ export function buildWriterPrompt(params: {
   ].join('\n')
 }
 
+const IGNORED_PREFIXES = ['.stryker-tmp/', 'reports/', 'node_modules/', '.gauntlet/']
+
 export function parseChangedFilesOutsideTests(porcelainOutput: string): string[] {
   const violations: string[] = []
   for (const rawLine of porcelainOutput.split(/\r?\n/)) {
     if (!rawLine.trim()) continue
-    // git status --porcelain v1 format: XY <path> or XY <old> -> <new>
-    const payload = rawLine.slice(3).trim()
+    const payload = rawLine.slice(3)
     const paths = payload.includes(' -> ') ? payload.split(' -> ') : [payload]
     for (const rawPath of paths) {
-      const cleaned = rawPath.replace(/^"|"$/g, '').replace(/\\/g, '/')
-      if (!cleaned.startsWith('tests/')) {
-        violations.push(cleaned)
-      }
+      const cleaned = rawPath.trim().replace(/^"|"$/g, '').replace(/\\/g, '/')
+      if (cleaned.startsWith('tests/')) continue
+      if (IGNORED_PREFIXES.some((p) => cleaned.startsWith(p))) continue
+      violations.push(cleaned)
     }
   }
   return violations
@@ -117,15 +118,20 @@ export function createTargetOps(config: GauntletConfig): TargetOps {
       return parseMutationReport(raw, file)
     },
 
-    async runWriter({ file, testFile, survivors, timeoutMs }) {
+       async runWriter({ file, testFile, survivors, timeoutMs }) {
       const prompt = buildWriterPrompt({ file, testFile, survivors })
+      const promptDir = join(targetRepo, '.gauntlet')
+      mkdirSync(promptDir, { recursive: true })
+      writeFileSync(join(promptDir, 'writer-prompt.md'), prompt, 'utf8')
+            const promptPath = join(promptDir, 'writer-prompt.md')
+      const shortPrompt = `@${promptPath}`
       const args = [
         '-C',
         targetRepo,
         '--build-base-model',
         config.writerModel,
         '--prompt',
-        prompt,
+        shortPrompt,
       ]
       if (config.writerProviderProfile) {
         args.push('--build-provider-profile', config.writerProviderProfile)
@@ -182,7 +188,7 @@ export function createTargetOps(config: GauntletConfig): TargetOps {
     async commitImprovement({ fileKey, testFile, message }): Promise<string> {
       assertGitRepo()
       const branch = `gauntlet/${fileKey}`
-      const checkout = execCommand('git', ['-C', targetRepo, 'checkout', '-B', branch], targetRepo)
+      const checkout = execCommand('git', ['-C', targetRepo, 'checkout', '-B', branch,'main'], targetRepo)
       if (checkout.exitCode !== 0) {
         throw new Error(`git checkout -B ${branch} failed: ${checkout.stderr.trim() || checkout.stdout.trim()}`)
       }
@@ -194,6 +200,7 @@ export function createTargetOps(config: GauntletConfig): TargetOps {
       if (commit.exitCode !== 0) {
         throw new Error(`git commit failed: ${commit.stderr.trim() || commit.stdout.trim()}`)
       }
+            execCommand('git', ['-C', targetRepo, 'checkout', 'main'], targetRepo)
       return branch
     },
 

@@ -230,7 +230,11 @@ export function createWorkflowTools(ops: TargetOps, runLogPath: string) {
         fileKey,
         step: 'writer',
         status: timedOut ? 'TIMED_OUT' : result.status,
-        detail: { exitCode: result.exitCode },
+        detail: {
+          exitCode: result.exitCode,
+          stderr: String(result.stderr ?? '').slice(-1500),
+          stdout: String(result.stdout ?? '').slice(-1500),
+        },
       })
       return {
         skipped: false,

@@ -6,3 +6,8 @@ dist/
 *.tmp
 .stryker-tmp/
 state/checkpoint-*.json
+
+.omega/
+state/
+.stryker-tmp/
+runs/dev/
