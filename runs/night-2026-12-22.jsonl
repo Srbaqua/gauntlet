@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-22T13:33:18.384Z","kind":"file_start","file":"src/number/clamp.ts","fileKey":"src-number-clamp"}
+{"timestamp":"2026-12-22T13:33:18.396Z","kind":"workflow_checkpointed","file":"src/number/clamp.ts","fileKey":"src-number-clamp","status":"after_superstep","detail":{"superstep":0,"next":["baseline"]}}
+{"timestamp":"2026-12-22T13:33:18.400Z","kind":"step_start","file":"src/number/clamp.ts","fileKey":"src-number-clamp","step":"baseline"}

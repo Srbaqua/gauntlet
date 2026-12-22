@@ -8,6 +8,9 @@
   },
   "scripts": {
     "test": "vitest run --coverage",
+    "night": "tsx src/cli/night.ts",
+    "smoke": "tsx src/cli/smoke.ts",
+    "report": "tsx src/cli/report.ts",
     "spike:crash": "npx tsx spikes/crash-safe-workflow.ts --crash",
     "spike:resume": "npx tsx spikes/crash-safe-workflow.ts --resume"
   },
@@ -28,6 +31,7 @@
     "@future-agi/omega-memory": "^1.7.0",
     "@future-agi/omega-sdk": "^1.7.0",
     "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2",
